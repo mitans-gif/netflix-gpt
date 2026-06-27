@@ -69,9 +69,19 @@ This section has moved here: [https://facebook.github.io/create-react-app/docs/d
 
 This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
 
+
+#Netflix GPT
+
+-Create react app
+-configured Tailwind
+-Header 
+
+Login form
+
 #feature
 -Login/Sign-up
     Sign-in form
+    sign-up form
     -redirect to browse page
 -Browser(after authentication)
     -Header
