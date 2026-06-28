@@ -75,6 +75,19 @@ This section has moved here: [https://facebook.github.io/create-react-app/docs/t
 -Create react app
 -configured Tailwind
 -Header 
+-routing of app
+-login form
+-sign up form
+-form validation
+-useref hook
+-firebase setup
+-deploying our app to production
+-create signup user account
+-implement sign in user api
+-created redux store with userslice
+-implemented sign out
+-update profile
+-movies
 
 Login form
 
