@@ -81,13 +81,26 @@ This section has moved here: [https://facebook.github.io/create-react-app/docs/t
 -form validation
 -useref hook
 -firebase setup
--deploying our app to production
+-deploying our app to prod uction
 -create signup user account
 -implement sign in user api
 -created redux store with userslice
 -implemented sign out
 -update profile
--movies
+-Bugfix:-Signup user displayName and profile picture update
+-Bugfix:-if the user is not logged in Redirect/browse to login page and vice versa
+-unsubscribe to the onauthstatechange callback
+-add hardcoded value in constant file
+-Register TMDB API & create an app & get access token
+-make an api call and get the data
+-custom hooks for now playing movies
+-create movies slice
+-update store with movie data
+-planning for main container & secondary container
+-fetch data for trailer video
+-update store with trailor video data
+-embedded the youtube video and make it autoplay and mute
+-tailwind classes to make main container look awesome
 
 Login form
 

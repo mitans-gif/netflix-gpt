@@ -4,11 +4,12 @@ import { useState } from 'react';
 import {Validateform} from '../utils/Validateform';
 import { auth } from '../utils/firebase';
 import { createUserWithEmailAndPassword } from "firebase/auth";
-  import { signInWithEmailAndPassword } from "firebase/auth";
-import { useNavigate } from 'react-router-dom';
+import { signInWithEmailAndPassword } from "firebase/auth";
+
 import { updateProfile } from "firebase/auth";
 import { useDispatch } from 'react-redux';
-import { addUser, removeUser } from "../utils/userSlice";
+import { addUser} from "../utils/userSlice";
+import { netflixiconlogo } from '../utils/constants';
 const Login = () => {
   const name=useRef(null);
   const email=useRef(null);
@@ -16,7 +17,7 @@ const Login = () => {
   const dispatch=useDispatch();
   const [isSignInForm,setisSignInForm]=useState(true);
   const [errorMessage,seterrorMessage]=useState(null);
-  const navigate=useNavigate();
+
   const handleButtonClick=()=>{
     const message=Validateform(email.current.value,password.current.value);
     seterrorMessage(message);
@@ -32,7 +33,6 @@ const Login = () => {
             }).then(() => {
                        const {uid,email,displayName}=auth.currentUser;
                        dispatch(addUser({uid:uid,email:email,displayName:displayName}));
-              navigate("/browse");
             }).catch((error) => {
               seterrorMessage(error);
             });
@@ -52,7 +52,6 @@ const Login = () => {
         .then((userCredential) => {
           // Signed in 
           const user = userCredential.user;
-            navigate("/browse");
           console.log(user);
           // ...
         })
@@ -69,7 +68,7 @@ const Login = () => {
   return (
     <div>
       <Header />
-      <div className='absolute'><img src="https://assets.nflxext.com/ffe/siteui/vlv3/81b52f88-dc76-488d-a939-0cf13a260a6e/web/IN-en-20260622-TRIFECTA-perspective_d39d60ef-cb5a-4793-9546-0a8d9a87948e_large.jpg" 
+      <div className='absolute'><img src={netflixiconlogo} 
       alt='logo'/></div>
      
        <form onSubmit={(e)=>{
