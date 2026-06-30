@@ -5,11 +5,15 @@ import { addUser, removeUser } from "../utils/userSlice";
 import { onAuthStateChanged } from "firebase/auth";
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { netflixbackgorund, netflixlogo } from "../utils/constants";
+import { netflixbackgorund, netflixlogo, SUPPORTED_LANGUAGES } from "../utils/constants";
+import { togglingthebutton } from "../utils/gptSlice";
+import { changeLanguage } from "../utils/configSlice";
+
 const Header=()=>{
     const dispatch=useDispatch();
     const user =useSelector(store=>store.user);
     const navigate=useNavigate();
+    const showGptSearch=useSelector((store)=>store.gpt.toggleGptButton);
     const handleSignOut=()=>{
         signOut(auth).then(() => {
         }).catch((error) => {
@@ -30,11 +34,23 @@ const Header=()=>{
             //unsbscribe when component unmount
             return ()=>unsubscribe();
     },[]);
-
+    const handleGptSearchClick=()=>{
+        dispatch(togglingthebutton());
+    }
+    const handleLanguageChange=(e)=>{
+        dispatch(changeLanguage(e.target.value));
+    }
     return (
-        <div className="absolute px-8 py-2 bg-gradient-to-b from-black z-10 w-full flex justify-between">
+        <div className="absolute px-8 py-2 bg-gradient-to-b from-black z-50 w-full flex justify-between">
           <img className='w-44' src={netflixlogo} alt="logo"/>
          {user && <div className="flex gap-2 items-center">
+           {showGptSearch && ( <select className="bg-gray-900 text-white p-2 m-2" onChange={handleLanguageChange}>
+                {SUPPORTED_LANGUAGES.map((language)=> <option key={language.identifier} value={language.identifier}>{language.name}</option>)}
+            </select>)}
+            <button 
+                className="py-2 px-4 bg-purple-800 text-white mx-4 my-2 rounded-lg cursor-pointer"
+                 onClick={handleGptSearchClick}
+                >{showGptSearch ? "HomePage" : "GPT Search"}</button>
             <img className="h-8 w-8" src={netflixbackgorund} alt="usericon"/>
             <button onClick={handleSignOut} className="font-bold text-white">(Sign-Out)</button>
           </div>}

@@ -11,14 +11,8 @@ const useTopRated=()=>{
       "https://api.themoviedb.org/3/movie/top_rated?language=en-US&page=1",
       options
     );
-
     const json = await data.json();
-
-    console.log("Popular API:", json);
-
     const action = addTopRatedMovies(json.results);
-console.log(action);
-
 dispatch(action);
   } catch (err) {
     console.error(err);

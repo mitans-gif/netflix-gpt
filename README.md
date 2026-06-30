@@ -107,6 +107,11 @@ This section has moved here: [https://facebook.github.io/create-react-app/docs/t
 -TMDB Image CDN URl
 -Made the browse page amazing with tailwind css
 -use Customs hooks
+-GPT search filter
+-GPT search Page
+-GPT search bar
+-multi-lingual feature in our app
+
 
 Login form
 

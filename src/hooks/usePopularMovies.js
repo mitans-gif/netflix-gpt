@@ -4,7 +4,7 @@ import { options } from "../utils/constants";
 import { addPopularMovies } from "../utils/moviesSlice";
 import { useEffect } from "react";
 const usePopularMovies=()=>{
-      const dispatch=useDispatch();
+  const dispatch=useDispatch();
   const getPopularMovies = async () => {
   try {
     const data = await fetch(
@@ -13,9 +13,6 @@ const usePopularMovies=()=>{
     );
 
     const json = await data.json();
-
-    console.log("Popular API:", json);
-
     const action = addPopularMovies(json.results);
 console.log(action);
 

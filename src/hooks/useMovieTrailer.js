@@ -3,7 +3,6 @@ import { useDispatch } from 'react-redux';
 import { addTrailerMovies } from '../utils/moviesSlice';
 import { options } from '../utils/constants';
 const useMovieTrailer = (id) => {
-    console.log("movie id is: ",id)
   const dispatch=useDispatch();
 
   //fetch trailer video && updating the store with trailer video data
@@ -26,8 +25,6 @@ const useMovieTrailer = (id) => {
             return;
             }
               dispatch(addTrailerMovies(trailer));
-            console.log(trailer.key);
-
     };
     useEffect(() => {
     movieVideo();
