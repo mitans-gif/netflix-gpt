@@ -8,3 +8,5 @@ export const options = {
     Authorization: 'Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJlNWE0NjQxZjE0N2RkNzBkZDY2ODVhNmQwYjA2NzNlZCIsIm5iZiI6MTc4MjY1OTMyMC44ODgsInN1YiI6IjZhNDEzOGY4MDNlNDY3MGIwN2JjZWUzOCIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.cQQVxme-CNe4J6fbqWyJuN9-rvsfJ1-ibYAFNkxS4sY'
   }
 };
+
+export const IMG_CDN_URl="https://image.tmdb.org/t/p/w500";

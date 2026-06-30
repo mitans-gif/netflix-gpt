@@ -9,13 +9,24 @@ const useMovieTrailer = (id) => {
   //fetch trailer video && updating the store with trailer video data
 
     const movieVideo=async ()=>{
-        const data=await fetch('https://api.themoviedb.org/3/movie/976573/videos?language=en-US', options);
-        const json=await data.json();
-        console.log(json)
-        const movielist=json.results.filter((video)=>video.type==="Trailer");
-        const trailer=movielist.length ? movielist[0] : json.results[0];
-        dispatch(addTrailerMovies(trailer));
-        console.log(trailer);
+        const data = await fetch(
+         `https://api.themoviedb.org/3/movie/${id}/videos?language=en-US`,
+          options
+            );
+
+            const json = await data.json();
+
+            const trailer =
+            json.results.find(
+                video => video.type === "Trailer" && video.site === "YouTube"
+            ) || json.results[0];
+
+            if (!trailer) {
+            console.log("No trailer available for this movie");
+            return;
+            }
+              dispatch(addTrailerMovies(trailer));
+            console.log(trailer.key);
 
     };
     useEffect(() => {

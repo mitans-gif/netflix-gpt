@@ -11,13 +11,13 @@ const MainContainer = () => {
         );
         console.log(movies);
         if(!movies) return;
-        const mainmovie=movies[0];
+        const mainmovie=movies[3];
         const {original_title,overview,id}=mainmovie;
         return (
-          <div>
-              <VideoTitle title={original_title} overview={overview}/>
-              <VideoBackground id={id}/>
-          </div>
+          <div className="relative">
+            <VideoTitle title={original_title} overview={overview} />
+            <VideoBackground id={id} />
+        </div>
         )
 }
 
