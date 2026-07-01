@@ -41,9 +41,9 @@ const Header=()=>{
         dispatch(changeLanguage(e.target.value));
     }
     return (
-        <div className="absolute px-8 py-2 bg-gradient-to-b from-black z-50 w-full flex justify-between">
-          <img className='w-44' src={netflixlogo} alt="logo"/>
-         {user && <div className="flex gap-2 items-center">
+        <div className="absolute px-8 py-2 bg-gradient-to-b from-black z-50 w-full flex flex-col md:flex-row justify-center md:justify-between">
+          <img className='w-44 mx-auto md:mx-0' src={netflixlogo} alt="logo"/>
+         {user && <div className="flex gap-2 justify-between items-center">
            {showGptSearch && ( <select className="bg-gray-900 text-white p-2 m-2" onChange={handleLanguageChange}>
                 {SUPPORTED_LANGUAGES.map((language)=> <option key={language.identifier} value={language.identifier}>{language.name}</option>)}
             </select>)}
@@ -51,7 +51,7 @@ const Header=()=>{
                 className="py-2 px-4 bg-purple-800 text-white mx-4 my-2 rounded-lg cursor-pointer"
                  onClick={handleGptSearchClick}
                 >{showGptSearch ? "HomePage" : "GPT Search"}</button>
-            <img className="h-8 w-8" src={netflixbackgorund} alt="usericon"/>
+            <img className="md:block hidden h-8 w-8" src={netflixbackgorund} alt="usericon"/>
             <button onClick={handleSignOut} className="font-bold text-white">(Sign-Out)</button>
           </div>}
         </div>

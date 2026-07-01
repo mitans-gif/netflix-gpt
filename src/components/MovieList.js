@@ -7,7 +7,7 @@ const MovieList = ({ title, movieList }) => {
   }
   return (
     <div className="px-10 mb-8">
-      <h1 className="text-white text-2xl font-bold mb-4">
+      <h1 className="text-white text-lg md:text-3xl font-bold mb-4">
         {title}
       </h1>
 

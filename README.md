@@ -111,7 +111,14 @@ This section has moved here: [https://facebook.github.io/create-react-app/docs/t
 -GPT search Page
 -GPT search bar
 -multi-lingual feature in our app
-
+-get gemini api keys
+-get search api calls
+fetched gemini movies suggestion from tmdb
+-created gpt slice and added data their
+-reused movie list component to make movies suggestion container
+-memoization
+-added .env file
+-made our site responsive
 
 Login form
 

@@ -5,13 +5,13 @@ import { netflixiconlogo } from '../utils/constants'
 
 const GptSearch = () => {
   return (
-    
-    <div>
-        <div className='fixed -z-10'><img src={netflixiconlogo} 
+     <><div className='fixed inset-0  -z-10'><img   className="w-full h-full object-cover"  src={netflixiconlogo} 
               alt='logo'/></div>
+        <div className=' '>
         <GptSearchBar />
         <GptSuggestion />
-    </div>
+    </div></>
+    
   )
 }
 
