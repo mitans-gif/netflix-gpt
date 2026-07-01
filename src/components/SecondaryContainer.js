@@ -4,7 +4,6 @@ import { useSelector } from 'react-redux'
 
 const SecondaryContainer = () => {
   const Movies=useSelector((store)=>store.movies);
-  console.log(Movies);
   return (
   Movies.nowPlayingMovies && (
     <div className='bg-black'>

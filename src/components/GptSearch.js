@@ -7,7 +7,7 @@ const GptSearch = () => {
   return (
     
     <div>
-        <div className='absolute -z-10'><img src={netflixiconlogo} 
+        <div className='fixed -z-10'><img src={netflixiconlogo} 
               alt='logo'/></div>
         <GptSearchBar />
         <GptSuggestion />

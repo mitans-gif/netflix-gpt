@@ -1,10 +1,10 @@
 import { useEffect } from 'react'
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { addTrailerMovies } from '../utils/moviesSlice';
 import { options } from '../utils/constants';
 const useMovieTrailer = (id) => {
   const dispatch=useDispatch();
-
+  const TrailerVideo=useSelector(store=>store.movies.trailerMovies);
   //fetch trailer video && updating the store with trailer video data
 
     const movieVideo=async ()=>{
@@ -27,7 +27,7 @@ const useMovieTrailer = (id) => {
               dispatch(addTrailerMovies(trailer));
     };
     useEffect(() => {
-    movieVideo();
+    !TrailerVideo && movieVideo();
 }, []);
 }
 

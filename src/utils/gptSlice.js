@@ -1,15 +1,25 @@
 import { createSlice } from "@reduxjs/toolkit";
 
-const gptSlice=createSlice({
-    name:"gpt",
-    initialState:{
-        toggleGptButton:false,
+const gptSlice = createSlice({
+  name: "gpt",
+  initialState: {
+    toggleGptButton: false,
+    movieNames: null,
+    movieResults: null,
+  },
+  reducers: {
+    togglingthebutton: (state) => {
+      state.toggleGptButton = !state.toggleGptButton;
     },
-    reducers:{
-        togglingthebutton:(state)=>{
-            state.toggleGptButton=!state.toggleGptButton;
-        },
+
+    addGPTMoviesResults: (state, action) => {
+      const { movieNames, movieResults } = action.payload;
+
+      state.movieNames = movieNames;
+      state.movieResults = movieResults;
     },
+  },
 });
+
 export default gptSlice.reducer;
-export const {togglingthebutton}=gptSlice.actions;
+export const { togglingthebutton, addGPTMoviesResults } = gptSlice.actions;

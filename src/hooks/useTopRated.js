@@ -1,10 +1,11 @@
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { options } from "../utils/constants";
 
 import { addTopRatedMovies } from "../utils/moviesSlice";
 import { useEffect } from "react";
 const useTopRated=()=>{
       const dispatch=useDispatch();
+      const TopRated=useSelector(store=>store.movies.TopRatedMovies);
   const getTopRated = async () => {
   try {
     const data = await fetch(
@@ -19,7 +20,7 @@ dispatch(action);
   }
 };
   useEffect(()=>{
-    getTopRated();
+    !TopRated && getTopRated();
   },[]);
 }
 

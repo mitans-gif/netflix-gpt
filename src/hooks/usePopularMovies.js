@@ -1,10 +1,11 @@
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { options } from "../utils/constants";
 
 import { addPopularMovies } from "../utils/moviesSlice";
 import { useEffect } from "react";
 const usePopularMovies=()=>{
   const dispatch=useDispatch();
+  const PopularMovies=useSelector(store=>store.movies.nowPopularMovies);
   const getPopularMovies = async () => {
   try {
     const data = await fetch(
@@ -14,7 +15,6 @@ const usePopularMovies=()=>{
 
     const json = await data.json();
     const action = addPopularMovies(json.results);
-console.log(action);
 
 dispatch(action);
   } catch (err) {
@@ -22,7 +22,7 @@ dispatch(action);
   }
 };
   useEffect(()=>{
-    getPopularMovies();
+     !PopularMovies && getPopularMovies();
   },[]);
 }
 

@@ -1,10 +1,11 @@
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { options } from "../utils/constants";
 
 import { addUpcomingMovies } from "../utils/moviesSlice";
 import { useEffect } from "react";
 const useUpcomingMovies=()=>{
       const dispatch=useDispatch();
+      const UpcomingMovies=useSelector(store=>store.movies.UpcomingMovies);
   const getUpcoming = async () => {
   try {
     const data = await fetch(
@@ -19,7 +20,7 @@ dispatch(action);
   }
 };
   useEffect(()=>{
-    getUpcoming();
+    !UpcomingMovies && getUpcoming();
   },[]);
 }
 

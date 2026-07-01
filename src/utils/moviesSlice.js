@@ -18,15 +18,12 @@ const moviesSlice=createSlice({
             state.trailerMovies=action.payload;
         },
         addPopularMovies:(state,action)=>{
-              console.log("Reducer called", action.payload);
             state.nowPopularMovies=action.payload;
         },
          addTopRatedMovies:(state,action)=>{
-              console.log("Reducer called", action.payload);
             state.TopRatedMovies=action.payload;
         },
           addUpcomingMovies:(state,action)=>{
-              console.log("Reducer called", action.payload);
             state.UpcomingMovies=action.payload;
         },
     },
